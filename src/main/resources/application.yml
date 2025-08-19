@@ -16,6 +16,12 @@ spring:
     encoding: UTF-8
   application:
     name: SanSam
+  profiles:
+    default: local  # 기본은 local로
+    group:
+      prod: prod
+      local: local
+      test: test
 
   datasource:
     url: jdbc:mysql://sansam.c3240ygmgpix.ap-northeast-2.rds.amazonaws.com:3306/sansam
@@ -44,14 +50,14 @@ spring:
             enable: true
     default-encoding: UTF-8
 
-    decorator:
-      datasource:
-        p6spy:
-          enable-logging: true
-          multiline: true
-          logging: slf4j
-          tracing:
-            include-parameter-values: true
+#    decorator:
+#      datasource:
+#        p6spy:
+#          enable-logging: true
+#          multiline: true
+#          logging: slf4j
+#          tracing:
+#            include-parameter-values: true
 
 toss:
   secret-key: test_gsk_docs_OaPz8L5KdmQXkzRz3y47BMw6
