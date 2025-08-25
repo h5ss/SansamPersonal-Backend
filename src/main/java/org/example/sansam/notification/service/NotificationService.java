@@ -2,6 +2,11 @@ package org.example.sansam.notification.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.google.firebase.messaging.FirebaseMessaging;
+import com.google.firebase.messaging.FirebaseMessagingException;
+import com.google.firebase.messaging.Message;
+import org.example.sansam.notification.domain.UserFcmToken;
+import org.example.sansam.notification.repository.UserFcmTokenRepository;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -28,6 +33,7 @@ import java.util.List;
 public class NotificationService {
     private final NotificationsRepository notificationRepository;
     private final NotificationHistoriesRepository notificationHistoriesRepository;
+    private final UserFcmTokenRepository userFcmTokenRepository;
     private final ApplicationEventPublisher publisher;
     private final ObjectMapper objectMapper;
 
@@ -45,6 +51,7 @@ public class NotificationService {
 
         publisher.publishEvent(NotificationSavedEvent.of(user.getId(), type.getEventName(), payload));
     }
+
 
     private Notification getTemplateOrThrow(Long templateId) {
         return notificationRepository.findById(templateId)

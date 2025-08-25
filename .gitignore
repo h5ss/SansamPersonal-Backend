@@ -19,6 +19,9 @@ src/main/resources/application-aws.yml
 # AWS User-specific
 .idea/**/aws.xml
 
+# FCM service account Key
+src/main/resources/firebase-service-account.json
+
 # Generated files
 .idea/**/contentModel.xml
 
