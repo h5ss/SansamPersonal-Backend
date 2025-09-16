@@ -133,7 +133,6 @@ public class NotificationService {
 
     @Transactional
     public void saveBroadcastNotification(String title, String content, LocalDateTime createdAt) {
-        log.info("1.saveBroadcastNotification 시작 - title={}, content={}", title, content);
         Notification template = getTemplateOrThrow(NotificationType.BROADCAST.getTemplateId());
         String formattedTitle = formatTitle(template.getTitle(), title);
         String formattedMessage = formatMessage(template.getMessage(), content);
