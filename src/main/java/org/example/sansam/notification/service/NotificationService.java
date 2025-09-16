@@ -138,7 +138,6 @@ public class NotificationService {
         String formattedMessage = formatMessage(template.getMessage(), content);
 
         List<User> allActivatedUsers = userRepository.findAllByActivated(true);
-        log.info("2. 활성 유저 조회 완료 - size={}", allActivatedUsers.size());
         List<NotificationHistories> histories = createNotificationHistories(allActivatedUsers, template, formattedTitle, formattedMessage, createdAt);
         log.info("3. 히스토리 객체 생성 완료 - size={}", histories.size());
 
