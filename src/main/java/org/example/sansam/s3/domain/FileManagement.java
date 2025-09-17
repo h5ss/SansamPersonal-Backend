@@ -20,7 +20,7 @@ public class FileManagement {
     @Column(name = "file_management_id")
     private Long id;
 
-    @Column(name = "type_name", nullable = false)
+    @Column(name = "type_name")
     private String typeName;
 
     @OneToMany(mappedBy = "fileManagement", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
