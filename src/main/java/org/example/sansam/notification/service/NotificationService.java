@@ -133,11 +133,15 @@ public class NotificationService {
 
     @Transactional
     public void saveBroadcastNotification(String title, String content, LocalDateTime createdAt) {
+        log.info("Broadcast 시작-{}",System.currentTimeMillis());
         Notification template = getTemplateOrThrow(NotificationType.BROADCAST.getTemplateId());
         String formattedTitle = formatTitle(template.getTitle(), title);
         String formattedMessage = formatMessage(template.getMessage(), content);
 
+        log.info("Activated User 갖고 오기 전-{}",System.currentTimeMillis());
         List<User> allActivatedUsers = userRepository.findAllByActivated(true);
+        log.info("Activated User 갖고 온 후-{}",System.currentTimeMillis());
+
         List<NotificationHistories> histories = createNotificationHistories(allActivatedUsers, template, formattedTitle, formattedMessage, createdAt);
         log.info("3. 히스토리 객체 생성 완료 - size={}", histories.size());
 
@@ -150,6 +154,7 @@ public class NotificationService {
         String payload = NotificationDTO.from(histories.getLast()).toJson();
 
         log.info("5. BroadcastEvent 발행 - lastSavedId={}", lastSaved.getId());
+        log.info("Broadcast 끝-{}",System.currentTimeMillis());
         publisher.publishEvent(new BroadcastEvent(lastSaved.getId(), NotificationType.BROADCAST.getEventName(), payload));
     }
 

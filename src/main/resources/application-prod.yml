@@ -18,12 +18,14 @@ server:
         same-site: none
 logging:
   level:
-    root: ERROR
-    org.springframework: ERROR
-    org.springframework.transaction: ERROR
-    org.springframework.orm.jpa.JpaTransactionManager: ERROR
+    root: INFO
+    org.springframework: DEBUG
+    org.springframework.transaction: DEBUG
+    org.springframework.orm.jpa.JpaTransactionManager: DEBUG
     org.hibernate: ERROR
-    org.hibernate.SQL: ERROR
+    org.hibernate.SQL: OFF
+    org.hibernate.type.descriptor.sql: OFF
+    com.zaxxer.hikari: DEBUG
 
 spring:
   thymeleaf:
@@ -33,6 +35,16 @@ spring:
   config:
     activate:
       on-profile: prod
+  data:
+    elasticsearch:
+      repositories:
+        enabled: false
+      endpoint: http://43.200.138.96:9200
+    redis:
+      repositories:
+        enabled: false
+      host: 43.200.138.96
+      port: 6379
 
   cache:
     type: caffeine
@@ -59,6 +71,13 @@ spring:
     username: ${SPRING_DATASOURCE_USERNAME}
     password: ${SPRING_DATASOURCE_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 40
+      minimum-idle: 10
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      keepalive-time: 300000
   jpa:
     hibernate:
       ddl-auto: update
@@ -105,14 +124,24 @@ management:
   endpoints:
     web:
       exposure:
-        include: prometheus, metrics, health, info
+        include: prometheus, health, info, metrics
   metrics:
     tags:
       application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        "[http.server.requests]": true
+      slo:
+        "[http.server.requests]": 200ms,500ms,1s,2s,5s,10s,30s
+    enable:
+      tomcat: true
   endpoint:
     health:
       probes:
         enabled: true
+      group:
+        readiness:
+          exclude: elasticsearch
     prometheus:
       access: unrestricted
 

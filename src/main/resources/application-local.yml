@@ -38,6 +38,16 @@ spring:
   config:
     activate:
       on-profile: local
+  data:
+    elasticsearch:
+      repositories:
+        enabled: false
+      endpoint: http://43.200.138.96:9200
+    redis:
+      repositories:
+        enabled: false
+      host: 43.200.138.96
+      port: 6379
 
   cache:
     type: caffeine
