@@ -144,7 +144,7 @@ public class NotificationService {
         long insertStart = System.currentTimeMillis();
         // 병렬 Bulk Insert 호출
         broadcastInsertService.saveBroadcastNotification(histories);
-        log.info("4. DB 저장 완료 - elapsed={}ms", System.currentTimeMillis() - insertStart);
+        log.info("4. DB 저장완료 - elapsed={}ms", System.currentTimeMillis() - insertStart);
 
         NotificationHistories lastSaved = notificationHistoryReader.getLastBroadcastHistory();
         String payload = NotificationDTO.from(histories.getLast()).toJson();
